@@ -1,0 +1,10 @@
+.env
+venv/
+__pycache__/
+*.pyc
+pipeline/input/*
+pipeline/output/*
+pipeline/temp/*
+!pipeline/input/.gitkeep
+!pipeline/output/.gitkeep
+!pipeline/temp/.gitkeep
