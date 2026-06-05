@@ -296,12 +296,12 @@ def calculate_stats(
 
 # ─── Main pipeline ────────────────────────────────────────────────────────────
 
-def run_pipeline(video_path: str, output_dir: str = "pipeline/output") -> dict:
+def run_pipeline(video_path: str, output_dir: str = "pipeline/output", job_id: str | None = None) -> dict:
     video_path = str(Path(video_path).resolve())
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    name = Path(video_path).stem
+    name = job_id if job_id else Path(video_path).stem
     highlight_path = str(out / f"{name}_highlights.mp4")
     stats_path     = str(out / f"{name}_stats.json")
 
